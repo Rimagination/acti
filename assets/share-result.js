@@ -13,7 +13,7 @@ async function shareResultImage(code, button) {
       const image = new Image(); image.onload = () => resolve(image);
       image.onerror = () => reject(new Error('图片加载失败，请重试')); image.src = src;
     });
-    const [portrait, qr] = await Promise.all([loadImage('chars/' + code + '.webp'), loadImage('assets/website-qr.png')]);
+    const [portrait, websiteQr, miniQr] = await Promise.all([loadImage('chars/' + code + '.webp'), loadImage('assets/website-qr.png'), loadImage('assets/miniprogram-code.jpg')]);
     // Slow font services must not block sharing; use the platform font after 3s.
     await Promise.race([Promise.allSettled([document.fonts.load('900 76px "Noto Serif SC"'), document.fonts.load('400 25px "Noto Sans SC"'), document.fonts.load('700 25px "Noto Sans SC"')]), new Promise(resolve => setTimeout(resolve, 3000))]);
     const canvas = document.createElement('canvas');
@@ -21,7 +21,7 @@ async function shareResultImage(code, button) {
       code, name: type.name, tag: type.tag, group: G[type.g], dimensions,
       meme: type.meme, quote: type.q, strengths: type.strengths, weaknesses: type.weaknesses,
       desc: type.desc.replace(new RegExp('^' + code + '\\s*型个体'), '这类个体')
-    }, { portrait, qr }, { title: '扫码测测你的科研状态', hint: '长按识别二维码，打开网站', label: 'acti.scansci.com' }, 1);
+    }, { portrait, websiteQr, miniQr }, { platform: 'web' }, 1);
     const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
     if (!blob) throw new Error('长图生成失败，请重试');
     objectURL = URL.createObjectURL(blob);

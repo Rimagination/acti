@@ -139,16 +139,33 @@
     });
     section('完整解析');
     text(result.desc, 25, '#26231f', false);
-    section('你是哪种学术人格？');
+    finishPanel(); panelStart = null;
+    y += 12;
+    centered('测测你的学术人格', 32, '#181612', true);
+    centered('电脑、手机、微信都能用', 22, '#68716a', false);
+    y += 24;
     const footerTop = y;
-    ctx.fillStyle = '#ffffff'; ctx.fillRect(margin, footerTop, 200, 200);
-    ctx.drawImage(images.qr, margin + 8, footerTop + 8, 184, 184);
-    y += 28;
-    text(footer.title, 25, '#26231f', true, 280, 420);
-    text(footer.hint, 22, '#706b65', false, 280, 420);
-    text(footer.label, 21, color, false, 280, 420);
-    y = Math.max(y, footerTop + 220) + 22;
-    finishPanel();
+    const entries = [
+      { image: images.websiteQr, title: '网站版', hint: '浏览器扫码打开', label: 'acti.scansci.com' },
+      { image: images.miniQr, title: '微信小程序', hint: '微信长按识别', label: '首页选择 ACTI' }
+    ];
+    if (footer.platform === 'mini') entries.reverse();
+    entries.forEach(function(entry, index) {
+      const x = 64 + index * 330, centerX = x + 146;
+      box(x, footerTop, 292, 356, '#fbfcfb', '#e5e9e2');
+      y = footerTop + 22;
+      alignedLabel(entry.title, 25, color, sans, centerX, y + 16, 'center');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(centerX - 94, footerTop + 66, 188, 188);
+      ctx.drawImage(entry.image, centerX - 86, footerTop + 74, 172, 172);
+      y = footerTop + 272;
+      ctx.font = '21px ' + sans;
+      text(entry.hint, 21, '#68716a', false, centerX - ctx.measureText(entry.hint).width / 2, 268);
+      ctx.font = '20px ' + sans;
+      text(entry.label, 20, color, false, centerX - ctx.measureText(entry.label).width / 2, 268);
+    });
+    y = footerTop + 388;
+    centered('ScanSci 出品', 23, '#181612', true);
+    y += 16;
     text('仅供自我探索与交流 · 不作为心理或能力评估', 20, '#68716a', false);
     return y + 40;
   }

@@ -23,7 +23,7 @@ for (const [code, type] of Object.entries(sandbox.types)) {
     glyphs = []; qrBottom = 0;
     const canvas = { getContext: () => ctx };
     const size = poster.render(canvas, { ...type, code, group: sandbox.groups[type.g], quote: type.q, dimensions }, {
-      portrait: { width: 768, height: 768 }, qr: { qr: true }
+      portrait: { width: 768, height: 768 }, websiteQr: { qr: true }, miniQr: { qr: true }
     }, { title: '扫码测试', hint: '长按识别二维码', label: 'acti.scansci.com' });
     assert.equal(canvas.width, 750);
     assert.ok(size.height > 1500 && size.height < 10000);
