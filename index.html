@@ -668,6 +668,8 @@
   <footer><p>ACTI — Academic Character Type Indicator</p><p style="margin-top:8px">本测试仅供娱乐，请勿用于任何严肃决策。</p></footer>
 </div>
 
+<script src="assets/share-poster.js"></script>
+<script src="assets/share-result.js"></script>
 <script>
 /* ═══════════════ DATA ═══════════════ */
 const G = {
@@ -1184,6 +1186,7 @@ function openDetail(code){
             <div class="td-related-grid">${exploreHTML}</div>
           </div>
           <div class="td-card-actions">
+            <button class="td-card-btn" onclick="shareResultImage('${code}',this)">分享结果长图</button>
             <button class="td-card-btn" onclick="startTest()">开始测试</button>
             <button class="td-card-btn secondary" onclick="go('types')">全部类型</button>
           </div>
