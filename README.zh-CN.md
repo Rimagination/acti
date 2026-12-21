@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/hero-main.webp" alt="ACTI" width="600">
+</p>
+
 # ACTI
 
 **简体中文** · [English](./README.md)
