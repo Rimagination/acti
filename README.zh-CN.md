@@ -2,6 +2,8 @@
   <img src="assets/hero-main.webp" alt="ACTI" width="600">
 </p>
 
+<div align="center">
+
 # ACTI
 
 **简体中文** · [English](./README.md)
@@ -9,6 +11,8 @@
 **ACTI 学术人格测试**用 32 道问题记录你在研究中的投入习惯、思考方式、协作偏好和时间安排。完成后可将四个维度的分数和对应的类型介绍保存为 PNG。
 
 [开始测试](https://rimagination.github.io/acti/) · [问卷源码](index.html) · [16 种类型](chars/)
+
+</div>
 
 ## 快速开始
 

@@ -2,6 +2,8 @@
   <img src="assets/hero-main.webp" alt="ACTI" width="600">
 </p>
 
+<div align="center">
+
 # ACTI
 
 [简体中文](./README.zh-CN.md) · **English**
@@ -9,6 +11,8 @@
 **Academic Character Type Indicator** is a 32-question browser quiz about how you work on research. Your result combines one of 16 profiles with scores for effort, reasoning style, collaboration and time management.
 
 [Take the quiz in Chinese](https://rimagination.github.io/acti/) · [Questionnaire source](index.html) · [Type profiles](chars/)
+
+</div>
 
 ## Quick start
 
