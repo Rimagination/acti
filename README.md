@@ -1,27 +1,34 @@
 # ACTI
 
-**ACTI 学术人格测试**是一款浏览器问答小测验。完成答题后，点击“分享结果长图”，可以在本地生成包含四个维度得分的 PNG。浏览其他类型时，只会导出该类型的介绍。
+[简体中文](./README.zh-CN.md) · **English**
 
-**Academic Character Type Indicator** is a browser-based personality quiz about academic work. Complete the quiz to save your four scores as a PNG, or browse the type profiles without generating personal scores.
+**Academic Character Type Indicator** is a 32-question browser quiz about how you work on research. Your result combines one of 16 profiles with scores for effort, reasoning style, collaboration and time management.
 
-[问卷入口文件 / Entry page](index.html) · [类型页面 / Type profiles](chars/)
+[Take the quiz in Chinese](https://rimagination.github.io/acti/) · [Questionnaire source](index.html) · [Type profiles](chars/)
 
-The static site uses HTML, CSS and JavaScript and is published with GitHub Pages.
+## Quick start
+
+1. Choose **开始测试** (Start) and answer based on your usual research habits.
+2. Review your profile and four scores when the quiz ends.
+3. Choose **分享结果长图** (Share result image). Check the preview, then download the PNG. On mobile, long-press to save or use file sharing where supported.
 
 ## Result image sharing
 
-The type/result page offers `分享结果长图`. Images are generated locally as PNG;
-saved results include the user's four dimension scores, while browsing other
-types exports their profile without inventing scores. The preview supports file
-sharing where available, download, and long-press saving on mobile.
+| Page | What the PNG contains |
+| --- | --- |
+| Your saved result | A type description and your four scores |
+| Another type you browse | A profile only, without personal scores |
 
-The footer displays both the website QR (`assets/website-qr.png`) and the
-formal ScanSci mini-program code (`assets/miniprogram-code.jpg`). The website
-entry appears first on the website; the mini-program entry appears first in
-the mini-program. Footer labels and layout live in `assets/share-poster.js`.
-The canvas layout in `assets/share-poster.js` is also used by ScanSci's mini
-program as `utils/acti-poster.js`; keep these two copies synchronized when
-changing the layout. No remote rendering or new runtime dependency is used.
+Your browser renders the image locally. Check which details are visible before sharing it.
 
-Run `node test-share-poster.cjs` to check all 16 types, wrapped content, score
-extremes and QR/footer bounds.
+## Maintenance and testing
+
+The site uses HTML, CSS and JavaScript on GitHub Pages. The browser and ScanSci mini program share a canvas layout. Keep labels and layout changes in [`assets/share-poster.js`](assets/share-poster.js) in sync with `utils/acti-poster.js` in the mini program. No extra runtime dependency is needed for the poster.
+
+The footer shows the website QR code (`assets/website-qr.png`) and official mini-program code (`assets/miniprogram-code.jpg`). The website comes first on the web, and the mini program comes first in the mini program.
+
+Run this Node.js check from the repository root to cover all 16 profiles, text wrapping, extreme scores and QR/footer bounds.
+
+```bash
+node test-share-poster.cjs
+```
